@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Остров Духов — выживание до Великого циклона</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🌴 Остров Духов</div>
+    <div id="resources"></div>
+    <div id="clock">
+      <span id="dayLabel"></span>
+      <span id="seasonLabel"></span>
+      <div class="speed">
+        <button data-speed="0" title="Пауза (пробел)">⏸</button>
+        <button data-speed="1" title="Скорость ×1">▶</button>
+        <button data-speed="2" title="Скорость ×2">⏩</button>
+        <button data-speed="4" title="Скорость ×4">⏭</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="left">
+      <div id="islandWrap">
+        <canvas id="island" width="640" height="400"></canvas>
+        <div id="stormBanner"></div>
+      </div>
+      <div id="meters"></div>
+      <div id="objectives"></div>
+    </section>
+
+    <section id="right">
+      <nav id="tabs">
+        <button data-tab="jobs" class="active">👥 Жители</button>
+        <button data-tab="build">🔨 Стройка</button>
+        <button data-tab="research">📜 Знания</button>
+        <button data-tab="log">📖 Хроника</button>
+      </nav>
+      <div id="panel"></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="hidden"><div id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+:root{
+  --bg:#0d1b24; --panel:#132a36; --panel2:#18333f; --line:#24495a;
+  --text:#e8f1f2; --muted:#8fb0ba; --accent:#f2b84b; --good:#5fd38d; --bad:#ff6b6b; --sea:#1d6f8f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100vh}
+
+#topbar{display:flex;align-items:center;gap:16px;padding:8px 14px;background:#0a161d;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap}
+#resources{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 9px;display:flex;gap:6px;align-items:baseline;min-width:92px}
+.res b{font-size:15px}
+.res .rate{font-size:11px;color:var(--muted)}
+.res .rate.neg{color:var(--bad)} .res .rate.pos{color:var(--good)}
+.res.full b{color:var(--accent)}
+#clock{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#dayLabel{font-weight:700}
+#seasonLabel{color:var(--muted)}
+.speed button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-left:2px}
+.speed button.on{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+
+#layout{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:12px;padding:12px;min-height:0}
+#left,#right{display:flex;flex-direction:column;gap:10px;min-height:0}
+#islandWrap{flex-shrink:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+#island{width:100%;height:auto;display:block}
+#stormBanner{position:absolute;left:10px;top:10px;background:rgba(10,22,29,.85);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+#stormBanner.danger{border-color:var(--bad);color:#ffd2d2}
+
+#meters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.meter .lbl b{color:var(--text);font-size:14px}
+.bar{height:6px;background:#0a161d;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.bar i.good{background:var(--good)} .bar i.bad{background:var(--bad)}
+
+#objectives{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:auto}
+#objectives h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+#objectives .goal{display:flex;gap:8px;font-size:13px;padding:2px 0;color:var(--muted)}
+#objectives .goal.done{color:var(--good)}
+#objectives .hint{font-size:12px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+
+#tabs{display:flex;gap:6px}
+#tabs button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 4px}
+#tabs button.active{background:var(--panel2);border-color:var(--accent);color:var(--accent)}
+#panel{flex:1;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+
+.row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .ico{font-size:22px;width:30px;text-align:center}
+.row .info{flex:1;min-width:0}
+.row .name{font-weight:600}
+.row .desc{font-size:12px;color:var(--muted)}
+.row .cnt{font-weight:700;min-width:44px;text-align:center}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 10px}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a1a1a;font-weight:700}
+.btn.sm{padding:2px 9px;font-size:16px;line-height:1.2}
+.cost{font-size:12px}
+.cost span{margin-right:6px}
+.cost .lack{color:var(--bad)}
+.sub{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.queue{background:var(--panel2);border-radius:8px;padding:8px;margin-bottom:8px}
+.queue .q{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.queue .q .bar{flex:1;margin:0}
+.idle{background:var(--panel2);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between}
+.log p{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.log p b{color:var(--text)}
+.log p.bad{color:#ffb3b3} .log p.good{color:#b8f0cc}
+.lockt{font-size:11px;color:var(--accent)}
+
+#modal{position:fixed;inset:0;background:rgba(3,10,14,.72);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
+#modal.hidden{display:none}
+#modalBox{background:var(--panel);border:1px solid var(--accent);border-radius:14px;max-width:560px;width:100%;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:90vh;overflow:auto}
+#modalBox h2{margin:0 0 8px;font-size:20px}
+#modalBox .big{font-size:44px;text-align:center;margin-bottom:6px}
+#modalBox p{color:#cfe0e3}
+#modalBox .choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#modalBox .choices button{text-align:left;padding:10px 12px}
+#modalBox .choices button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+#modalBox .choices button.primary small{color:#3a2a00}
+#modalBox ul{padding-left:18px;color:#cfe0e3}
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.diff button{padding:10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.diff button.on{border-color:var(--accent);color:var(--accent)}
+
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0a161d;border:1px solid var(--accent);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+
+@media (max-width:900px){
+  #app{height:auto;min-height:100vh}
+  #layout{grid-template-columns:1fr}
+  #panel{max-height:70vh}
+  #meters{grid-template-columns:repeat(3,1fr)}
+}
